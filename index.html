@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Piazza | Authentic Italian Pizza</title>
+    <!-- Meta Tags for SEO -->
+    <meta name="description" content="استمتع بأفضل البيتزا الإيطالية والباستا الطازجة في وهران. حضّرت يومياً بمكونات طازجة ووصفات إيطالية أصلية.">
+    <meta name="keywords" content="بيتزا, إيطالي, مطعم, وهران, La Piazza, بيتزا إيطالية, باستا">
+    <meta name="author" content="La Piazza">
+    
+    <!-- Google Fonts: Playfair Display (Elegant Serifs for English headings), Outfit (Modern body font), Tajawal (Arabic premium body font) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+    <!-- Header / Navigation Bar -->
+    <header class="main-header">
+        <div class="container header-container">
+            <a href="#" class="logo-link">
+                <img src="assets/logo.png" alt="La Piazza Logo" class="logo-img">
+                <span class="logo-text">La Piazza</span>
+            </a>
+            
+            <nav class="navbar" id="navbar">
+                <ul class="nav-menu">
+                    <li><a href="#" class="nav-link active">الرئيسية</a></li>
+                    <li><a href="#about" class="nav-link">من نحن</a></li>
+                    <li><a href="#why-us" class="nav-link">لماذا نحن؟</a></li>
+                    <li><a href="#menu" class="nav-link">أشهر الأطباق</a></li>
+                    <li><a href="#testimonials" class="nav-link">آراء العملاء</a></li>
+                    <li><a href="#faq" class="nav-link">الأسئلة الشائعة</a></li>
+                    <li><a href="#contact" class="nav-link">اتصل بنا</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-actions">
+                <button class="cart-toggle-btn" id="cart-toggle-btn" aria-label="عرض سلة التسوق">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="cart-count" id="cart-count">0</span>
+                </button>
+                <a href="#reservation-form-section" class="btn btn-primary nav-cta-btn">حجز طاولة</a>
+                <button class="menu-hamburger-btn" id="menu-hamburger-btn" aria-label="فتح القائمة">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Shopping Cart Sidebar (Drawer) -->
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3>سلة الطلبات</h3>
+            <button class="cart-close-btn" id="cart-close-btn">&times;</button>
+        </div>
+        <div class="cart-body" id="cart-body">
+            <!-- Dynamic Cart Items go here -->
+            <div class="empty-cart-message">
+                <i class="fa-solid fa-pizza-slice"></i>
+                <p>سلتك فارغة حالياً. ابدأ بإضافة البيتزا اللذيذة!</p>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-summary">
+                <span>المجموع الإجمالي:</span>
+                <span class="cart-total-price" id="cart-total-price">0 DA</span>
+            </div>
+            <button class="btn btn-primary btn-block checkout-btn" id="checkout-btn">تأكيد الطلب</button>
+        </div>
+    </div>
+    <div class="cart-overlay" id="cart-overlay"></div>
+
+    <!-- Order Modal (Checkout Form) -->
+    <div class="modal" id="checkout-modal">
+        <div class="modal-content">
+            <button class="modal-close-btn" id="modal-close-btn">&times;</button>
+            <h2 class="modal-title">إكمال الطلب</h2>
+            <form id="checkout-form" class="checkout-form">
+                <div class="form-group">
+                    <label for="checkout-name">الاسم الكامل *</label>
+                    <input type="text" id="checkout-name" required placeholder="أدخل اسمك الكامل">
+                </div>
+                <div class="form-group">
+                    <label for="checkout-phone">رقم الهاتف *</label>
+                    <input type="tel" id="checkout-phone" required placeholder="+213 555 123 456">
+                </div>
+                <div class="form-group">
+                    <label for="checkout-address">عنوان التوصيل (في وهران) *</label>
+                    <input type="text" id="checkout-address" required placeholder="الحي، اسم الشارع، رقم المنزل">
+                </div>
+                <div class="form-group">
+                    <label for="checkout-notes">ملاحظات خاصة</label>
+                    <textarea id="checkout-notes" rows="3" placeholder="أي تفاصيل إضافية للطلب أو السائق"></textarea>
+                </div>
+                <div class="order-summary-box">
+                    <h4>تفاصيل الطلب:</h4>
+                    <ul id="order-summary-list"></ul>
+                    <div class="summary-total">المجموع: <span id="summary-total-price">0 DA</span></div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">إرسال الطلب الآن 🚚</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-bg-overlay"></div>
+        <div class="container hero-container">
+            <div class="hero-content">
+                <span class="hero-slogan">Taste Italy, One Slice at a Time</span>
+                <h1 class="hero-title">Authentic Italian Pizza<br><span class="highlight">Made Fresh Every Day</span></h1>
+                <p class="hero-desc">استمتع بأفضل البيتزا الإيطالية والباستا الطازجة مع خدمة سريعة وأجواء مريحة تناسب العائلة والأصدقاء.</p>
+                <div class="hero-ctas">
+                    <a href="#menu" class="btn btn-primary">اطلب الآن <i class="fa-solid fa-pizza-slice"></i></a>
+                    <a href="#menu" class="btn btn-outline">عرض القائمة <i class="fa-solid fa-book-open"></i></a>
+                </div>
+            </div>
+            
+            <div class="hero-visual">
+                <div class="pizza-glow-effect"></div>
+                <img src="assets/images/margherita.png" alt="Featured Pizza" class="hero-pizza-img floating-animation">
+                <div class="floating-badge badge-1">
+                    <i class="fa-solid fa-pizza-slice"></i>
+                    <span>100% مكونات طازجة</span>
+                </div>
+                <div class="floating-badge badge-2">
+                    <i class="fa-solid fa-truck-fast"></i>
+                    <span>توصيل سريع لوهران</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-divider">
+            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,42.4V0Z" class="shape-fill"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <div class="container about-container">
+            <div class="about-visual">
+                <div class="about-img-wrapper">
+                    <img src="assets/images/pepperoni.png" alt="Fresh Pizza in Oven" class="about-img">
+                </div>
+                <div class="experience-badge">
+                    <span class="years">2026</span>
+                    <span class="text">نقدم الجودة</span>
+                </div>
+            </div>
+            <div class="about-content">
+                <div class="section-tag">من نحن</div>
+                <h2 class="section-title">شغف البيتزا الإيطالية الأصيلة</h2>
+                <p class="about-desc">
+                    <strong>La Piazza</strong> هو مطعم إيطالي يقدم البيتزا الطازجة، الباستا، والمأكولات الإيطالية المحضرة يوميًا باستخدام مكونات عالية الجودة ووصفات تقليدية تناقلتها الأجيال.
+                </p>
+                <p class="about-subtext">
+                    سر جودتنا يكمن في البساطة والالتزام؛ نستخدم الدقيق الإيطالي الفاخر، نترك العجينة لتتخمر ببطء لمدة 24 ساعة، ونخبزها في درجات حرارة عالية لنقدم لكم البيتزا بنكهتها وملمسها المقرمش الرائع.
+                </p>
+                <div class="about-highlights">
+                    <div class="highlight-item">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>عجينة متخمرة طبيعياً</span>
+                    </div>
+                    <div class="highlight-item">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>أفران حجرية تقليدية</span>
+                    </div>
+                    <div class="highlight-item">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>أجواء عائلية مريحة</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Us Section (لماذا نحن؟) -->
+    <section class="why-us-section" id="why-us">
+        <div class="container">
+            <div class="section-header text-center">
+                <div class="section-tag">لماذا تختارنا؟</div>
+                <h2 class="section-title text-light">ما الذي يجعلنا مميزين؟</h2>
+                <p class="section-subtitle">نحن ملتزمون بتقديم تجربة طعام إيطالية متكاملة لا تُنسى في كل مرة تطلب فيها.</p>
+            </div>
+            
+            <div class="why-us-grid">
+                <!-- Card 1 -->
+                <div class="why-card">
+                    <div class="icon-box">
+                        <i class="fa-solid fa-carrot"></i>
+                    </div>
+                    <h3>مكونات طازجة يومياً</h3>
+                    <p>نختار خضرواتنا ولحومنا يومياً بعناية فائقة، ونستورد الأجبان والطماطم الإيطالية لضمان جودة وطعم لا يُضاهى.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="why-card">
+                    <div class="icon-box">
+                        <i class="fa-solid fa-user-tie"></i>
+                    </div>
+                    <h3>طهاة محترفون</h3>
+                    <p>فريقنا من الطهاة ذوي الخبرة يمتلكون شغفاً حقيقياً بتحضير الطعام الإيطالي وفق الأصول التقليدية.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="why-card">
+                    <div class="icon-box">
+                        <i class="fa-solid fa-truck"></i>
+                    </div>
+                    <h3>توصيل سريع</h3>
+                    <p>نحرص على توصيل طلبك ساخناً وطازجاً في أسرع وقت ممكن إلى عتبة منزلك داخل كافة مناطق وهران.</p>
+                </div>
+                <!-- Card 4 -->
+                <div class="why-card">
+                    <div class="icon-box">
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <h3>تقييمات ممتازة</h3>
+                    <p>فخورون بثقة عملائنا وتقييماتهم الرائعة التي تشجعنا دائماً على تقديم الأفضل باستمرار.</p>
+                </div>
+                <!-- Card 5 -->
+                <div class="why-card">
+                    <div class="icon-box">
+                        <i class="fa-solid fa-calendar-days"></i>
+                    </div>
+                    <h3>خدمة طوال الأسبوع</h3>
+                    <p>أبوابنا مفتوحة وسيارات التوصيل لدينا جاهزة لخدمتكم طيلة أيام الأسبوع دون انقطاع.</p>
+                </div>
+                <!-- Card 6 -->
+                <div class="why-card">
+                    <div class="icon-box">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+                    <h3>وصفات إيطالية أصلية</h3>
+                    <p>نحضر بيتزا نابولي والباستا بالاعتماد على الطرق والوصفات الإيطالية العريقة دون تنازل.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section (أشهر الأطباق) -->
+    <section class="menu-section" id="menu">
+        <div class="container">
+            <div class="section-header text-center">
+                <div class="section-tag">قائمة الطعام</div>
+                <h2 class="section-title">أشهر أطباق البيتزا لدينا</h2>
+                <p class="section-subtitle">اختر من تشكيلتنا المميزة من البيتزا المحضرة بصلصتنا الخاصة والجبنة الذائبة.</p>
+            </div>
+            
+            <div class="menu-grid">
+                <!-- Pizza 1: Margherita -->
+                <div class="menu-item-card" data-category="vegetarian">
+                    <div class="item-img-box">
+                        <img src="assets/images/margherita.png" alt="Margherita Pizza" class="item-img">
+                    </div>
+                    <div class="item-content">
+                        <div class="item-header">
+                            <h3 class="item-title">Margherita</h3>
+                            <span class="item-price">900 DA</span>
+                        </div>
+                        <p class="item-ingredients">صلصة طماطم، موزاريلا، ريحان طازج.</p>
+                        <div class="item-actions">
+                            <button class="btn btn-secondary add-to-cart-btn" data-id="margherita" data-name="Margherita" data-price="900" data-img="assets/images/margherita.png">
+                                <i class="fa-solid fa-cart-plus"></i> إضافة للطلب
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pizza 2: Pepperoni -->
+                <div class="menu-item-card" data-category="meat">
+                    <div class="item-img-box">
+                        <img src="assets/images/pepperoni.png" alt="Pepperoni Pizza" class="item-img">
+                    </div>
+                    <div class="item-content">
+                        <div class="item-header">
+                            <h3 class="item-title">Pepperoni</h3>
+                            <span class="item-price">1200 DA</span>
+                        </div>
+                        <p class="item-ingredients">موزاريلا، بيبروني، صلصة طماطم.</p>
+                        <div class="item-actions">
+                            <button class="btn btn-secondary add-to-cart-btn" data-id="pepperoni" data-name="Pepperoni" data-price="1200" data-img="assets/images/pepperoni.png">
+                                <i class="fa-solid fa-cart-plus"></i> إضافة للطلب
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pizza 3: Quattro Formaggi -->
+                <div class="menu-item-card" data-category="vegetarian">
+                    <div class="item-img-box">
+                        <img src="assets/images/quattro_formaggi.png" alt="Quattro Formaggi Pizza" class="item-img">
+                    </div>
+                    <div class="item-content">
+                        <div class="item-header">
+                            <h3 class="item-title">Quattro Formaggi</h3>
+                            <span class="item-price">1300 DA</span>
+                        </div>
+                        <p class="item-ingredients">أربعة أنواع من الجبن الإيطالي الفاخر.</p>
+                        <div class="item-actions">
+                            <button class="btn btn-secondary add-to-cart-btn" data-id="quattro_formaggi" data-name="Quattro Formaggi" data-price="1300" data-img="assets/images/quattro_formaggi.png">
+                                <i class="fa-solid fa-cart-plus"></i> إضافة للطلب
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pizza 4: BBQ Chicken -->
+                <div class="menu-item-card" data-category="meat">
+                    <div class="item-img-box">
+                        <img src="assets/images/bbq_chicken.png" alt="BBQ Chicken Pizza" class="item-img">
+                    </div>
+                    <div class="item-content">
+                        <div class="item-header">
+                            <h3 class="item-title">BBQ Chicken</h3>
+                            <span class="item-price">1400 DA</span>
+                        </div>
+                        <p class="item-ingredients">دجاج مشوي، صلصة باربكيو، جبنة موزاريلا ذائبة.</p>
+                        <div class="item-actions">
+                            <button class="btn btn-secondary add-to-cart-btn" data-id="bbq_chicken" data-name="BBQ Chicken" data-price="1400" data-img="assets/images/bbq_chicken.png">
+                                <i class="fa-solid fa-cart-plus"></i> إضافة للطلب
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pizza 5: Seafood Pizza -->
+                <div class="menu-item-card" data-category="seafood">
+                    <div class="item-img-box">
+                        <img src="assets/images/seafood.png" alt="Seafood Pizza" class="item-img">
+                    </div>
+                    <div class="item-content">
+                        <div class="item-header">
+                            <h3 class="item-title">Seafood Pizza</h3>
+                            <span class="item-price">1600 DA</span>
+                        </div>
+                        <p class="item-ingredients">روبيان، تونة، موزاريلا، صلصة طماطم وثوم أعشاب.</p>
+                        <div class="item-actions">
+                            <button class="btn btn-secondary add-to-cart-btn" data-id="seafood" data-name="Seafood Pizza" data-price="1600" data-img="assets/images/seafood.png">
+                                <i class="fa-solid fa-cart-plus"></i> إضافة للطلب
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pizza 6: Vegetarian -->
+                <div class="menu-item-card" data-category="vegetarian">
+                    <div class="item-img-box">
+                        <img src="assets/images/vegetarian.png" alt="Vegetarian Pizza" class="item-img">
+                    </div>
+                    <div class="item-content">
+                        <div class="item-header">
+                            <h3 class="item-title">Vegetarian</h3>
+                            <span class="item-price">1000 DA</span>
+                        </div>
+                        <p class="item-ingredients">خضروات طازجة وفطر وزيتون وجبنة موزاريلا.</p>
+                        <div class="item-actions">
+                            <button class="btn btn-secondary add-to-cart-btn" data-id="vegetarian" data-name="Vegetarian" data-price="1000" data-img="assets/images/vegetarian.png">
+                                <i class="fa-solid fa-cart-plus"></i> إضافة للطلب
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section (آراء العملاء) -->
+    <section class="testimonials-section" id="testimonials">
+        <div class="container">
+            <div class="section-header text-center">
+                <div class="section-tag">آراء العملاء</div>
+                <h2 class="section-title text-light">ماذا يقولون عنا؟</h2>
+                <p class="section-subtitle text-muted">فخورون بآراء ضيوفنا السعداء بتجربة الطعام والخدمة لدينا.</p>
+            </div>
+            
+            <div class="testimonials-grid">
+                <!-- Review 1 -->
+                <div class="testimonial-card">
+                    <div class="quote-icon"><i class="fa-solid fa-quote-right"></i></div>
+                    <p class="review-text">"أفضل بيتزا تناولتها في وهران. العجينة خفيفة ومقرمشة والمكونات طازجة جداً."</p>
+                    <div class="rating">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <div class="client-info">
+                        <div class="client-avatar">أ</div>
+                        <div>
+                            <h4 class="client-name">Ahmed B.</h4>
+                            <span class="client-city">وهران</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="testimonial-card">
+                    <div class="quote-icon"><i class="fa-solid fa-quote-right"></i></div>
+                    <p class="review-text">"خدمة ممتازة والطعام وصل ساخناً للغاية والتغليف رائع يحافظ على جودة البيتزا."</p>
+                    <div class="rating">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <div class="client-info">
+                        <div class="client-avatar">س</div>
+                        <div>
+                            <h4 class="client-name">Sarah M.</h4>
+                            <span class="client-city">وهران</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="testimonial-card">
+                    <div class="quote-icon"><i class="fa-solid fa-quote-right"></i></div>
+                    <p class="review-text">"سأطلب مرة أخرى بالتأكيد. المعاملة ممتازة ودقة عالية في مواعيد التوصيل."</p>
+                    <div class="rating">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <div class="client-info">
+                        <div class="client-avatar">ي</div>
+                        <div>
+                            <h4 class="client-name">Yacine K.</h4>
+                            <span class="client-city">وهران</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section (الأسئلة الشائعة) -->
+    <section class="faq-section" id="faq">
+        <div class="container faq-container">
+            <div class="section-header text-center">
+                <div class="section-tag">الأسئلة الشائعة</div>
+                <h2 class="section-title">هل لديك أي استفسار?</h2>
+                <p class="section-subtitle">إليك إجابات لأكثر الأسئلة تكراراً من قبل عملائنا.</p>
+            </div>
+            
+            <div class="accordion">
+                <!-- FAQ 1 -->
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        <span>هل يوجد توصيل؟</span>
+                        <i class="fa-solid fa-chevron-down icon-arrow"></i>
+                    </button>
+                    <div class="accordion-body">
+                        <div class="accordion-content">
+                            نعم، التوصيل متاح وسريع داخل ولاية وهران لجميع المناطق المجاورة.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        <span>هل يمكن الحجز؟</span>
+                        <i class="fa-solid fa-chevron-down icon-arrow"></i>
+                    </button>
+                    <div class="accordion-body">
+                        <div class="accordion-content">
+                            نعم، يمكنك حجز طاولتك للمناسبات العائلية أو الأصدقاء مباشرة عبر موقعنا هذا أو عبر الاتصال الهاتفي.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        <span>هل توجد خيارات نباتية؟</span>
+                        <i class="fa-solid fa-chevron-down icon-arrow"></i>
+                    </button>
+                    <div class="accordion-body">
+                        <div class="accordion-content">
+                            بكل تأكيد. لدينا خيارات نباتية متميزة مثل بيتزا مارغريتا الكلاسيكية وبيتزا الخضار المشكلة الطازجة وبيتزا الأجبان الأربعة.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        <span>ما هي ساعات العمل؟</span>
+                        <i class="fa-solid fa-chevron-down icon-arrow"></i>
+                    </button>
+                    <div class="accordion-body">
+                        <div class="accordion-content">
+                            نحن مفتوحون طوال أيام الأسبوع من الساعة 11:00 صباحاً وحتى الساعة 11:00 مساءً.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Reservation Section -->
+    <section class="contact-section" id="contact">
+        <div class="container contact-container">
+            <!-- Left Panel: Contact Info -->
+            <div class="contact-info-panel">
+                <div class="section-tag">تواصل معنا</div>
+                <h2 class="section-title text-light">يسعدنا دائماً استقبالكم</h2>
+                <p class="info-intro">زوروا فرعنا لتجربة بيتزا فريدة أو تواصلوا معنا لطلباتكم واستفساراتكم.</p>
+                
+                <div class="info-list">
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+                        <div class="info-text">
+                            <h4>الموقع</h4>
+                            <p>Oran, Algeria</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fa-solid fa-phone"></i></div>
+                        <div class="info-text">
+                            <h4>الهاتف</h4>
+                            <p dir="ltr">+213 555 123 456</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fa-solid fa-envelope"></i></div>
+                        <div class="info-text">
+                            <h4>البريد الإلكتروني</h4>
+                            <p>info@lapiazza.dz</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fa-solid fa-clock"></i></div>
+                        <div class="info-text">
+                            <h4>ساعات العمل</h4>
+                            <p>Every Day: 11:00 AM – 11:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel: Reservation Form -->
+            <div class="reservation-form-panel" id="reservation-form-section">
+                <h3>حجز طاولة</h3>
+                <p class="form-subtitle">يرجى ملء النموذج أدناه لتأكيد حجز طاولة مسبقاً.</p>
+                <form id="reservation-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="res-name">الاسم بالكامل *</label>
+                            <input type="text" id="res-name" required placeholder="أدخل اسمك">
+                        </div>
+                        <div class="form-group">
+                            <label for="res-phone">رقم الهاتف *</label>
+                            <input type="tel" id="res-phone" required placeholder="+213 555 123">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="res-guests">عدد الأفراد *</label>
+                            <select id="res-guests" required>
+                                <option value="2">شخصين</option>
+                                <option value="3">3 أشخاص</option>
+                                <option value="4" selected>4 أشخاص</option>
+                                <option value="5">5 أشخاص</option>
+                                <option value="6">6 أشخاص أو أكثر</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="res-date">التاريخ والوقت *</label>
+                            <input type="datetime-local" id="res-date" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="res-notes">طلبات خاصة / ملاحظات</label>
+                        <textarea id="res-notes" rows="3" placeholder="مثال: طاولة قرب النافذة، حفل ميلاد..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">تأكيد الحجز الآن <i class="fa-solid fa-utensils"></i></button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <a href="#" class="footer-logo">
+                    <img src="assets/logo.png" alt="La Piazza Footer Logo">
+                    <span>La Piazza</span>
+                </a>
+                <p class="footer-slogan">Authentic Italian Restaurant</p>
+                <p class="footer-desc">نصنع السعادة بيتزا تلو الأخرى. نلتزم بأصالة الطعم الإيطالي العريق ونهتم بأدق تفاصيل تجربتك معنا.</p>
+            </div>
+            
+            <div class="footer-links">
+                <h4>روابط سريعة</h4>
+                <ul>
+                    <li><a href="#">الرئيسية</a></li>
+                    <li><a href="#about">من نحن</a></li>
+                    <li><a href="#menu">قائمة الطعام</a></li>
+                    <li><a href="#testimonials">آراء العملاء</a></li>
+                    <li><a href="#contact">حجز طاولة</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-social">
+                <h4>تابعنا على وسائل التواصل</h4>
+                <div class="social-icons">
+                    <a href="https://facebook.com" target="_blank" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://instagram.com" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://tiktok.com" target="_blank" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                </div>
+                <div class="contact-info-footer">
+                    <p><i class="fa-solid fa-phone"></i> +213 555 123 456</p>
+                    <p><i class="fa-solid fa-envelope"></i> info@lapiazza.dz</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 La Piazza. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Toast Notifications Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Main JavaScript File -->
+    <script src="index.js"></script>
+</body>
+</html>
